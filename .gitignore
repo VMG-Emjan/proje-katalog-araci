@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+
+# Ortam / yerel ayar
+.env
+
+# Gerçek veri ve üretilen çıktılar (depoya girmez)
+data/*
+!data/siniflama_kurallari.json
+!data/istisnalar.json
+!data/proje_kodlari.json
+_onbellek/
+Dağıtım/
+Seçimler/
+Seçilenler/
+katalog/veri/*
+!katalog/veri/katalog.json
+!katalog/veri/tanitim_gorseller.json
+katalog/cikti/
+katalog/gorseller/*
+!katalog/gorseller/logo/
+katalog/_yedek*/
+*.pdf
+*.xlsx
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.webp

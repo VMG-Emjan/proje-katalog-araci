@@ -1,0 +1,371 @@
+/* Föy / site tasarım dili teması (2026-10 revizyonu, Stitch CLI yönlendirmesi).
+   katalog.css + sayfalar.css (+ tanitim.css) üzerine EN SON yüklenir; kimliği ve bileşenleri firma web sitesi ve ürün
+   tanıtım föyleriyle aynı dile çevirir: beyaz sayfa, koyu kapak, Sora başlık, Inter gövde, JetBrains Mono etiket,
+   [01 // Bölüm] etiketleri, sade sayfa altı. Eski görünüme dönmek için bu dosyanın <link>'i kaldırılabilir. */
+@import url("fonts/fonts-foy.css");
+
+:root {
+  --kirmizi: #4A5A6A;
+  --kirmizi-k: #4A5A6A;
+  --murekkep: #0E0E0E;
+  --murekkep-2: #3F3F46;
+  --gri: #71717A;
+  --cizgi: #E4E4E7;
+  --kagit: #FFFFFF;
+  --kagit-2: #F4F4F5;
+  --govde: "Inter", system-ui, sans-serif;
+  --baslik: "Sora", "Inter", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --koyu: #0E0E0E;
+}
+body { font-family: var(--govde); font-size: 8.6pt; background: #555; }
+.sayfa { background: var(--kagit); }
+
+/* ---------------------------------------------------------------- tipografi */
+h1, h2, h3 { font-family: var(--baslik); font-stretch: 100%; text-transform: none; font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
+h2 { font-size: 22pt; }
+.alt-baslik { font-family: var(--govde); font-size: 10.5pt; font-weight: 400; color: var(--murekkep-2); }
+.giris { font-size: 9.6pt; line-height: 1.55; }
+.kod { font-family: var(--mono); font-size: 6.8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kirmizi); }
+.etiket { font-family: var(--mono); letter-spacing: .12em; }
+
+/* üst satır: "ÖRNEK YAPI" solda, "Bölüm · Kurumsal Katalog 2026" sağda */
+.ust { border-bottom: .2mm solid #D4D4D8; font-family: var(--mono); letter-spacing: .1em; }
+.ust .marka-sol { font-family: var(--baslik); font-weight: 700; font-size: 8pt; letter-spacing: .14em; color: var(--murekkep); }
+.ust .marka { color: var(--gri); margin-left: auto; }
+
+/* sade sayfa altı (pafta anteti yerine) */
+.antet { display: flex; justify-content: space-between; align-items: center; height: auto; bottom: 8mm;
+         border: 0; border-top: .2mm solid #D4D4D8; padding-top: 2.4mm;
+         font-family: var(--mono); font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; color: #A1A1AA; grid-template-columns: none; }
+.antet b { color: var(--murekkep-2); font-weight: 700; letter-spacing: .08em; }
+
+/* ölçü çizgisi motifi: ince, gri */
+.olcu::before, .olcu i { border-color: #D4D4D8; }
+.olcu span { font-family: var(--mono); font-weight: 700; color: var(--murekkep); }
+.olcu.kirmizi span { color: var(--kirmizi); }
+.olcu.kirmizi::before, .olcu.kirmizi i { border-color: var(--kirmizi); }
+
+/* künye → "Sistem özeti / Proje bilgileri" kutusu */
+.kunye { border-top: .5mm solid var(--murekkep); }
+.kunye .baslik { font-family: var(--mono); font-weight: 700; border-bottom: .2mm solid #D4D4D8; }
+.kunye dl { font-size: 7.8pt; }
+.kunye dt { font-family: var(--mono); color: var(--gri); }
+.kunye dd { font-weight: 500; color: var(--murekkep); }
+
+/* fotoğraf altyazısı: koyu kutu, beyaz mono (föy .altyazi) */
+figure { background: var(--kagit-2); }
+figcaption { left: 2mm; bottom: 2mm; max-width: calc(100% - 4mm); background: rgba(14, 14, 14, .82); color: #fff;
+             padding: .7mm 1.8mm; font-family: var(--mono); font-size: 5.6pt; letter-spacing: .04em; text-transform: none; }
+figcaption b { display: none; }
+
+/* çizim çerçevesi: açık gri zemin, ince kenar, sade şerit */
+.pafta { border: .2mm solid var(--cizgi); background: #FAFAFA; }
+.pafta .serit { border-top: .2mm solid var(--cizgi); font-family: var(--mono); color: var(--gri); }
+.pafta .serit > * { border-left: 0; }
+.pafta .serit > *:first-child { color: var(--murekkep); font-weight: 600; }
+
+/* tablolar: koyu başlık satırı */
+table.liste th { background: var(--murekkep); color: #fff; border: 0; padding: 1.3mm 1mm 1.3mm 1.6mm; font-family: var(--mono); font-weight: 600; }
+table.liste td { padding-left: 1.6mm; border-bottom: .2mm solid var(--cizgi); }
+table.liste tbody tr:nth-child(even) td { background: #FAFAFA; }
+table.liste td.il, table.liste td.yil, table.liste td.sayi { font-family: var(--mono); }
+
+/* kapsam etiketleri: ince gri çerçeveli çipler */
+.etiketler span { font-family: var(--mono); border: .2mm solid #D4D4D8; color: var(--murekkep-2); background: #FAFAFA; }
+
+/* büyük sayılar, kart başlıkları: Sora */
+.ilkeler div, .buyuk-rakamlar > div { border-top: .5mm solid var(--murekkep); }
+.ilkeler b { font-family: var(--baslik); font-stretch: 100%; text-transform: none; font-weight: 700; font-size: 11pt; letter-spacing: -.01em; }
+.buyuk-rakamlar .sayi { font-family: var(--baslik); font-stretch: 100%; font-weight: 700; font-size: 26pt; letter-spacing: -.02em; }
+.buyuk-rakamlar > div:first-child .sayi { color: var(--kirmizi); }
+.buyuk-rakamlar .sayi em { color: inherit; }
+.vm p { font-family: var(--govde); font-size: 10pt; }
+.cubuk .c { background: var(--kagit-2); }
+.r-yil { border-bottom: .5mm solid var(--murekkep); }
+.r-yil b { font-family: var(--baslik); font-stretch: 100%; font-weight: 700; font-size: 11pt; }
+.ortaklar, .ortaklar div { border-color: var(--cizgi); }
+.ortaklar div { font-family: var(--baslik); font-stretch: 100%; font-weight: 700; font-size: 10pt; letter-spacing: .02em; }
+.ic-baslik, .h-baslik, .blok-baslik { border-bottom: .5mm solid var(--murekkep); }
+.ic-baslik b, .h-baslik b { color: var(--kirmizi); }
+.ic-satir .nokta { border-bottom-color: #D4D4D8; }
+figure.belge { border: .2mm solid var(--cizgi); }
+figure.belge figcaption { position: absolute; left: 0; bottom: 0; max-width: none; background: #FAFAFA; color: var(--murekkep); border-top: .2mm solid var(--cizgi); }
+figure.belge figcaption b { display: block; color: var(--murekkep); }
+/* katalog belgeler sayfası (2026-10): alttaki ~50 mm boşluk kapatıldı — belgeler büyük, ortak kutuları ve firma etiketleri ferah */
+.sayfa.belgeler .belgeler-dizi { margin: 7mm 0 5mm; }
+.sayfa.belgeler figure.belge { height: 118mm; }
+.sayfa.belgeler .olcu { margin: 4.5mm 0; }
+.sayfa.belgeler .ortaklar div { height: 25mm; }
+.sayfa.belgeler .isverenler { margin-top: 2mm; gap: 1.8mm; }
+.sayfa.belgeler .isverenler span { font-size: 7pt; padding: 1mm 2.2mm; }
+
+/* proje sayfaları */
+.proje h2 { font-size: 22pt; }
+.proje .isveren, .t-proje .isveren { font-family: var(--govde); font-weight: 500; color: var(--murekkep-2); }
+.proje .buyuk-sayi, .t-proje .buyuk-sayi { font-family: var(--baslik); font-stretch: 100%; font-weight: 700; font-size: 24pt; color: var(--kirmizi); letter-spacing: -.02em; }
+.proje .buyuk-sayi small, .t-proje .buyuk-sayi small { color: var(--kirmizi); font-size: 11pt; }
+.yarim + .yarim { border-top-color: #D4D4D8; }
+.yarim-metin h3 { font-family: var(--baslik); font-stretch: 100%; text-transform: none; font-weight: 700; font-size: 14pt; }
+.yarim-metin .alan { font-family: var(--baslik); font-stretch: 100%; font-weight: 700; font-size: 18pt; color: var(--kirmizi); letter-spacing: -.02em; }
+
+/* organizasyon şemaları */
+.kutu { border: .3mm solid var(--murekkep); }
+.kutu b { font-family: var(--baslik); font-stretch: 100%; font-weight: 700; font-size: 8.6pt; text-transform: none; }
+.kutu.ana { background: var(--koyu); }
+.kutu.ana small { color: #A1A1AA; }
+.grup-ad { color: var(--kirmizi); background: var(--kagit); }
+
+/* ================================================================ KAPAK (dikey) — revize 2026-11-11: sade kapak.
+   Üstte beyaz şerit + orijinal renkli sloganlı logo (koyu zeminde logonun açık gri "gölge" bandı beyaz görünüyordu),
+   ortada tam genişlik fotoğraf, altta koyu blokta tek "Kurumsal katalog" etiketi ve başlık. */
+.kapak { background: var(--kagit); color: var(--murekkep); }
+.kapak .k-ust { position: absolute; left: 0; right: 0; top: 0; height: 44mm; background: #fff; display: flex; align-items: center; padding: 0 var(--kenar); }
+.kapak .k-ust .logo { position: static; height: 21mm; width: auto; display: block; }
+.kapak .foto { position: absolute; left: 0; right: 0; top: 44mm; height: 168mm; }
+.kapak .foto img { object-position: 50% 45%; }
+.kapak .k-alt { position: absolute; left: 0; right: 0; top: 212mm; bottom: 0; background: var(--koyu); color: #fff;
+                padding: 13mm var(--kenar) 0; border-top: 1.2mm solid var(--kirmizi); }
+.kapak .k-alt .kod { font-size: 8pt; letter-spacing: .16em; }
+.kapak h1 { font-size: 40pt; line-height: 1.02; color: #fff; margin-top: 3.5mm; letter-spacing: -.02em; }
+.kapak .slogan { font-family: var(--govde); font-size: 11.5pt; font-weight: 400; color: #D4D4D8; margin-top: 4mm; }
+.t-kapak .logo-alt { display: block; font-family: var(--mono); font-size: 6.2pt; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.75); margin-top: 1.8mm; }
+.kapak .foto-not { position: absolute; right: var(--kenar); bottom: 10mm; font-size: 7.4pt; letter-spacing: .04em; color: #A1A1AA; }
+.kapak-rakam { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 10mm; border-top: .25mm solid #3F3F46; padding-top: 4mm; gap: 0; }
+.kapak-rakam > div { padding: 0 3mm; border-left: .25mm solid #3F3F46; }
+.kapak-rakam > div:first-child { padding-left: 0; border-left: 0; }
+.kapak-rakam b { display: block; font-family: var(--baslik); font-stretch: 100%; font-weight: 700; font-size: 17pt; line-height: 1; color: #fff; letter-spacing: -.02em; }
+.kapak-rakam > div:first-child b { color: var(--kirmizi); }
+.kapak-rakam span { display: block; font-family: var(--mono); font-size: 5.8pt; letter-spacing: .1em; text-transform: uppercase; color: #A1A1AA; margin-top: 1.6mm; }
+.kapak-dip { display: flex; gap: 6mm; margin-top: 7mm; font-family: var(--mono); font-size: 6pt; letter-spacing: .1em; text-transform: uppercase; color: #71717A; }
+
+/* ================================================================ ARKA KAPAK (koyu) */
+.arka-kapak { background: var(--koyu); color: #fff; }
+.arka-kapak .kirmizi-blok { background: var(--kirmizi); }
+.arka-kapak .slogan { font-family: var(--baslik); font-stretch: 100%; text-transform: none; font-weight: 700; font-size: 20pt; line-height: 1.12; letter-spacing: -.02em; }
+.arka-kapak dl { font-family: var(--govde); }
+.arka-kapak dt { font-family: var(--mono); color: #A1A1AA; }
+.arka-kapak dt, .arka-kapak dd { border-bottom-color: #27272A; }
+.arka-kapak .qr span { font-family: var(--mono); color: #A1A1AA; }
+.arka-kapak .dip { font-family: var(--mono); color: #71717A; border-top-color: #27272A; }
+.arka-kapak .cizim path, .arka-kapak .cizim circle, .arka-kapak .cizim rect { stroke: #E4E4E7; }
+.arka-kapak .cizim .i, .arka-kapak .cizim .tr, .arka-kapak .cizim .eks, .arka-kapak .cizim .gz { stroke: #71717A; }
+.arka-kapak .cizim text { fill: #A1A1AA; }
+.arka-kapak .cizim .nokta { fill: #E4E4E7; }
+
+/* ================================================================ TANITIM (yatay) */
+.t-kapak { background: var(--koyu); color: #fff; }
+.t-kapak .foto { position: absolute; left: 150mm; right: 0; top: 0; bottom: 0; }
+.t-kapak .foto img { object-position: 55% 50%; }
+.t-kapak .karartma { position: absolute; left: 149mm; top: 0; bottom: 0; width: 90mm;
+                     background: linear-gradient(to right, #0E0E0E 0, rgba(14,14,14,.6) 40%, rgba(14,14,14,0) 100%); }
+.t-kapak .sol { position: absolute; left: var(--kenar); top: 13mm; bottom: 13mm; width: 124mm; display: flex; flex-direction: column; z-index: 2; }
+.t-kapak .logo { height: 9mm; width: auto; display: block; }
+.t-kapak .baslik { margin-top: auto; }
+.t-kapak h1 { font-size: 36pt; line-height: 1.02; color: #fff; margin-top: 3mm; letter-spacing: -.025em; }
+.t-kapak .slogan { font-family: var(--govde); font-size: 10.5pt; font-weight: 400; color: #D4D4D8; margin-top: 4mm; }
+.t-kapak .kapak-rakam { margin-top: 9mm; }
+.t-kapak .kapak-rakam b { font-size: 14pt; }
+.t-kapak .kapak-rakam > div { padding: 0 2.4mm; }
+.t-kapak .kapak-rakam > div:first-child { padding-left: 0; }
+.t-kapak .slogan { max-width: 118mm; }
+.t-kapak .kapak-dip { margin-top: 6mm; }
+.t-kapak .foto-kod { position: absolute; right: var(--kenar); bottom: 10mm; font-family: var(--mono); font-size: 5.8pt; color: rgba(255,255,255,.85);
+                     background: rgba(0,0,0,.55); border-left: .6mm solid var(--kirmizi); padding: .7mm 2mm; }
+.yatay .antet { bottom: 7mm; }
+/* tanıtım sayfa altı: tek gri çizgi yerine iki renkli çizgi, ortada logo işaretine dönüşür (scripts/alt_bilgi.py) */
+.antet.logo-cizgi { border-top-color: transparent; }
+.antet .alt-cizgi { position: absolute; left: 0; width: 100%; overflow: visible; }
+/* dikey katalogda içerik eski çizginin hemen üstüne kadar iniyor (sistem tabloları, proje fotoğrafları): logo 5 mm yükseldiği için
+   sayfa altı 3 mm aşağıda — fotoğrafla ~3 mm, tabloyla ~2 mm boşluk kalır */
+.sayfa:not(.yatay) .antet.logo-cizgi { bottom: 5mm; }
+.t-cift .yarim + .yarim { border-left-color: #D4D4D8; }
+.logo-izgara, .logo-hucre { border-color: var(--cizgi); }
+.t-proje h2 { font-size: 19pt; }
+.faaliyet-izgara b { color: var(--kirmizi); }
+
+/* yazı tipi (kullanıcı, 2026-10-07; katalog ve tanıtım): firmanın yazı tipi Calibri — başlık, gövde ve etiketlerin hepsi.
+   Calibri aynı pt'de Inter'den küçük görünür; font-size-adjust x-yüksekliğini eşitler, sayfa düzeni korunur. */
+.sayfa { --govde: "Calibri", "Carlito", sans-serif; --baslik: "Calibri", "Carlito", sans-serif; --mono: "Calibri", "Carlito", sans-serif;
+               font-family: var(--govde); font-size-adjust: .5; }
+.sayfa h1, .sayfa h2, .sayfa h3 { letter-spacing: -.01em; }
+
+/* katalog sistem sayfaları "Uygulandığı projeler" tablosu (2026-10-07, tanıtım proje listesiyle aynı dil): koyu yazı, yıl ortalı,
+   alan kalın ve hizalı, "m²" soluk */
+.sistem table.liste td { color: var(--murekkep); vertical-align: middle; }
+.sistem table.liste td.il, .sistem table.liste td.yil { color: #27272A; }
+.sistem table.liste td.yil, .sistem table.liste th.yil { text-align: center; padding-left: 1mm; padding-right: 1mm; font-variant-numeric: tabular-nums; }
+.sistem table.liste th.yil { text-indent: .1em; }
+.sistem table.liste td.sayi { font-weight: 700; font-variant-numeric: tabular-nums; padding-right: 1.6mm; }
+.sistem table.liste th.sayi { padding-right: 1.6mm; }
+.sistem table.liste td.sayi small { display: inline-block; width: 3.4mm; margin-left: .8mm; text-align: left; font-size: .78em; font-weight: 400; color: var(--gri); }
+
+/* ================================================================ REVİZE 2026-11-11 (katalog) */
+/* arka kapak: açık zemin, orijinal logo, soluk teknik çizim arka plan; tanıtımın koyu .arka-kapak'ı ayrı kalır */
+.arka-k { background: #fff; color: var(--murekkep); }
+.arka-k .cizim-zemin { position: absolute; left: 22mm; right: 22mm; top: 68mm; height: 118mm; display: flex; justify-content: center; opacity: 1; }
+.arka-k .cizim-zemin svg { height: 100%; width: auto; max-width: 100%; }
+.arka-k .cizim path, .arka-k .cizim circle, .arka-k .cizim rect { stroke: #8E929B; }
+.arka-k .cizim .kr { stroke: #8A97A5; }
+.arka-k .cizim .kr.ucgen, .arka-k .cizim .nokta, .arka-k .cizim .dolu { fill: #8E929B; stroke: none; }
+.arka-k .cizim .dolgu { fill: rgba(74, 90, 106, .06); }
+.arka-k .cizim text, .arka-k .cizim .bal { display: none; }
+.arka-k .logo { position: absolute; left: var(--kenar); top: 22mm; height: 40mm; width: auto; }
+.arka-k .iletisim { position: absolute; left: var(--kenar); right: var(--kenar); top: 196mm; }
+.arka-k .slogan { font-family: var(--baslik); font-weight: 700; font-size: 19pt; line-height: 1.12; letter-spacing: -.01em; max-width: 120mm;
+                  padding-bottom: 5mm; border-bottom: .6mm solid var(--kirmizi); margin-bottom: 4mm; }
+.arka-k .iletisim-govde { display: grid; grid-template-columns: 1fr 34mm; gap: 12mm; align-items: start; }
+.arka-k dl { display: grid; grid-template-columns: 22mm 1fr; font-size: 9.6pt; }
+.arka-k dt, .arka-k dd { padding: 1.9mm 0; border-bottom: .2mm solid var(--cizgi); }
+.arka-k dt { font-size: 7.4pt; letter-spacing: .1em; text-transform: uppercase; color: var(--gri); padding-top: 2.3mm; }
+.arka-k .qr svg { width: 34mm; height: 34mm; display: block; }
+.arka-k .sosyal { display: flex; gap: 9mm; margin-top: 6mm; }
+.arka-k .sosyal a { display: flex; align-items: center; gap: 2.2mm; font-size: 9.6pt; font-weight: 600; color: var(--murekkep); }
+.arka-k .sosyal svg { width: 6mm; height: 6mm; color: var(--murekkep); flex: none; }
+
+/* bölüm ayraç sayfaları */
+.ayrac .foto { position: absolute; left: 0; right: 0; top: 0; height: 172mm; }
+.ayrac .ayrac-metin { position: absolute; left: var(--kenar); right: var(--kenar); top: 186mm; display: grid; grid-template-columns: 1fr 92mm; gap: 10mm; }
+.ayrac .ayrac-no { display: block; font-family: var(--baslik); font-weight: 700; font-size: 46pt; line-height: .9; color: var(--kirmizi); letter-spacing: -.02em; }
+.ayrac h2 { font-size: 24pt; margin-top: 4mm; }
+.ayrac p { font-size: 9.8pt; line-height: 1.5; color: var(--murekkep-2); margin-top: 4mm; }
+.ayrac .ayrac-liste { border-top: .5mm solid var(--murekkep); }
+.ayrac .ayrac-liste a { display: flex; justify-content: space-between; gap: 3mm; padding: 1.55mm 0; border-bottom: .2mm solid var(--cizgi); font-size: 8.8pt; }
+.ayrac .ayrac-liste .no { font-weight: 700; }
+
+/* Rakamlarla Örnek Yapı: birden fazla işin kolajı */
+.rakamlar .kolaj { display: grid; grid-template-columns: 1.55fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2mm; height: 96mm; margin: 6mm 0; }
+.rakamlar .kolaj figure:first-child { grid-row: span 2; }
+.rakamlar .vm { margin-bottom: 4.5mm; }
+.rakamlar .vm p { font-size: 9.4pt; line-height: 1.45; margin-top: 1.4mm; font-weight: 400; color: var(--murekkep-2); }
+.rakamlar .vm p:first-of-type { font-size: 10.4pt; font-weight: 600; color: var(--murekkep); }
+
+/* çözüm ortakları logoları */
+.sayfa.belgeler .ortaklar div { background: #fff; }
+.sayfa.belgeler .ortaklar img { width: auto; height: auto; max-width: 58%; max-height: 15mm; object-fit: contain; }
+
+/* baskı için asgari yazı boyu (revize 2026-11-11: "çok küçük olanlar baskıda sorun olabilir") — katalog sayfaları.
+   Calibri + font-size-adjust .5 ile 6,6 pt ≈ 7 pt görünür boy. */
+.sayfa figcaption { font-size: 6.8pt; padding: .8mm 2mm; }
+.sayfa .antet { font-size: 7pt; }
+.sayfa .kod { font-size: 7.4pt; }
+.sayfa .etiket, .sayfa .ust { font-size: 7pt; }
+.sayfa .kunye .baslik, .sayfa .kunye dt { font-size: 6.8pt; }
+.sayfa .pafta .serit { font-size: 6.6pt; }
+.sayfa .etiketler span { font-size: 6.8pt; }
+.sayfa table.liste th { font-size: 6.6pt; }
+.sayfa table.liste td.il, .sayfa table.liste td.yil { font-size: 7pt; }
+.sayfa:not(.yatay) .ic-satir .ad small { font-size: 6.6pt; }
+.sayfa:not(.yatay) .r-yil span { font-size: 6.6pt; }
+.sayfa:not(.yatay) .r-satir .il { font-size: 7pt; }
+.sayfa:not(.yatay) .r-satir .m2 small { font-size: 6.4pt; }
+.sayfa .olcu span, .sayfa .blok-baslik, .sayfa .h-baslik, .sayfa .ic-baslik { font-size: 7pt; }
+.sayfa .cubuk .v { font-size: 7.2pt; }
+.sayfa figure.belge figcaption b { font-size: 7.2pt; }
+.sayfa:not(.yatay).sistem table.liste td.sayi small { font-size: 6.8pt; }
+.arka-k .cizim text { display: inline; fill: #5F636B; }
+.arka-k .cizim .bal { display: inline; }
+.arka-k .cizim .bal circle { stroke: #8A97A5; }
+.sayfa.belgeler .ortaklar img { max-width: 64%; max-height: 13mm; }
+/* (2026-11-12 denetim) içindekilerde işveren notu satırı ikiye bölüyordu */
+.sayfa:not(.yatay) .ic-satir .ad small { letter-spacing: .02em; margin-left: 1.4mm; white-space: nowrap; }
+
+
+/* ================================================================ TANITIM REVİZESİ 2026-11-13 (katalog revizeleriyle aynı dil) */
+/* kapak: solda beyaz alanda orijinal logo + koyu blokta başlık, sağda fotoğraf */
+.t-kapak2 { background: #fff; }
+.t-kapak2 .k-ust { position: absolute; left: 0; top: 0; width: 118mm; height: 70mm; display: flex; align-items: center; padding: 0 var(--kenar); }
+.t-kapak2 .k-ust .logo { height: 21mm; width: auto; display: block; }
+.t-kapak2 .foto { position: absolute; left: 118mm; right: 0; top: 0; bottom: 0; }
+.t-kapak2 .foto img { object-position: 42% 50%; }
+.t-kapak2 .k-alt { position: absolute; left: 0; top: 70mm; bottom: 0; width: 118mm; background: var(--koyu); color: #fff;
+                   padding: 16mm var(--kenar) 0; border-top: 1.2mm solid var(--kirmizi); }
+.t-kapak2 .k-alt .kod { font-size: 8pt; letter-spacing: .16em; }
+.t-kapak2 h1 { font-size: 36pt; line-height: 1.02; color: #fff; margin-top: 3.5mm; letter-spacing: -.02em; }
+.t-kapak2 .slogan { font-size: 11pt; font-weight: 400; color: #D4D4D8; margin-top: 4mm; }
+.t-kapak2 .foto-not { position: absolute; left: var(--kenar); bottom: 10mm; font-size: 7.4pt; letter-spacing: .04em; color: #A1A1AA; }
+/* arka kapak (yatay): logo solda üstte, çizim sağda, iletişim altta */
+.t-arka2 .logo { top: 18mm; height: 36mm; }
+.t-arka2 .cizim-zemin { left: 104mm; right: 18mm; top: 14mm; height: 88mm; }
+.t-arka2 .iletisim { top: 112mm; }
+.t-arka2 .slogan { max-width: none; font-size: 18pt; padding-bottom: 4mm; margin-bottom: 3mm; }
+.t-arka2 .iletisim-govde { grid-template-columns: 150mm 30mm; justify-content: space-between; }
+.t-arka2 .qr svg { width: 30mm; height: 30mm; }
+.t-arka2 .sosyal { margin-top: 5mm; }
+/* vizyon / misyon uzun hâli */
+.vm-ikili.uzun { margin-top: 5mm; }
+.vm-ikili.uzun .vm { margin-bottom: 0; }
+.vm-ikili.uzun .vm p { font-size: 8.4pt; line-height: 1.42; font-weight: 400; color: var(--murekkep-2); margin-top: 1.2mm; }
+.vm-ikili.uzun .vm p:first-of-type { font-size: 9.4pt; font-weight: 600; color: var(--murekkep); }
+/* baskı için asgari yazı boyu — tanıtıma özgü küçük etiketler */
+.yatay .kutu small, .yatay .logo-hucre span, .yatay .grup-ad, .yatay .alan-notu, .yatay .faaliyet-izgara b { font-size: 6.8pt; }
+.yatay table.t-liste th, .yatay table.t-liste th.sira, .yatay table.t-liste th.sayi { font-size: 6.8pt; }
+/* tanıtım faaliyet sayfası: şematik kesit yerine proje fotoğrafı (2026-11-13) */
+.yatay .faaliyet-foto { margin: 6mm 0 0; height: 62mm; position: relative; }
+.yatay .faaliyet-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ================================================================ KAPAK REVİZESİ 2026-11-24
+   Katalog kapağı dili: logodaki kırmızı + koyu çatı şeritleri sayfa ölçeğinde (.cati-blok),
+   koyu zeminde trapez sac dokusu, sistem satırı; arka kapakta çizim yerine proje mozaiği + rakam karosu. */
+.cati-blok { position: absolute; left: 0; right: 0; bottom: 0; --egim: 16mm; --kalin: 4.2mm; }
+.cati-blok .cati-k, .cati-blok .cati-d { position: absolute; inset: 0; display: block; }
+.cati-blok .cati-k { background: var(--kirmizi); clip-path: polygon(0 var(--egim), 50% 0, 100% var(--egim), 100% 100%, 0 100%); }
+.cati-blok .cati-d { background-color: var(--koyu); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14'%3E%3Cpath d='M0 11H8L13 3H23L28 11H48' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E"); background-size: 13mm 3.8mm; color: #fff;
+  clip-path: polygon(0 calc(var(--egim) + var(--kalin)), 50% var(--kalin), 100% calc(var(--egim) + var(--kalin)), 100% 100%, 0 100%);
+  padding: calc(var(--egim) + var(--kalin) + 7mm) var(--kenar) 0; }
+.sistem-satiri { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2mm 2.6mm; font-family: var(--mono); font-size: 7pt; letter-spacing: .1em;
+  text-transform: uppercase; color: #A1A1AA; }
+.sistem-satiri i { width: 1.3mm; height: 1.3mm; background: var(--kirmizi); transform: rotate(45deg); display: inline-block; }
+
+/* ön kapak */
+.kapak3 { background: #fff; }
+.kapak3 .k-ust { position: absolute; left: 0; right: 0; top: 0; height: 40mm; background: #fff; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 var(--kenar); }
+.kapak3 .k-ust .logo { position: static; height: 21mm; width: auto; display: block; }
+.kapak3 .k-yil { font-family: var(--mono); font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gri);
+  text-align: right; border-right: 1.2mm solid var(--kirmizi); padding-right: 3mm; line-height: 1.5; }
+.kapak3 .k-yil b { display: block; font-family: var(--baslik); font-size: 15pt; letter-spacing: 0; color: var(--murekkep); }
+.kapak3 .foto { position: absolute; left: 0; right: 0; top: 40mm; height: 192mm; margin: 0; }
+.kapak3 .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.kapak3 .foto-alt { position: absolute; left: var(--kenar); top: 199mm; background: rgba(14, 14, 14, .82); color: #fff;
+  font-size: 7pt; padding: .9mm 2.2mm; letter-spacing: .02em; }
+.kapak3 .k-cati { top: 207mm; }
+.kapak3 .k-cati .kod { font-size: 8pt; letter-spacing: .16em; }
+.kapak3 h1 { font-size: 34pt; line-height: 1.04; color: #fff; margin-top: 3mm; letter-spacing: -.02em; }
+.kapak3 .slogan { font-family: var(--govde); font-size: 11.5pt; font-weight: 400; color: #D4D4D8; margin-top: 3mm; }
+.kapak3 .sistem-satiri { margin-top: 7mm; padding-top: 4mm; border-top: .25mm solid #3F3F46; }
+
+/* arka kapak */
+.arka-k3 .logo { top: 18mm; height: 36mm; }
+.arka-k3 .mozaik { position: absolute; left: var(--kenar); right: var(--kenar); top: 66mm; height: 104mm; display: grid;
+  grid-template: 1fr 1fr / 1.35fr 1fr 1fr; gap: 2mm; }
+.arka-k3 .mozaik figure { position: relative; margin: 0; overflow: hidden; }
+.arka-k3 .mozaik figure:first-child { grid-row: span 2; }
+.arka-k3 .mozaik img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arka-k3 .mozaik figcaption { position: absolute; font-size: 6.6pt; }
+.arka-k3 .karo-rakam { background: var(--kirmizi); color: #fff; padding: 5mm; display: flex; flex-direction: column; justify-content: flex-end; }
+.arka-k3 .karo-rakam b { font-family: var(--baslik); font-size: 30pt; line-height: 1; letter-spacing: -.02em; }
+.arka-k3 .karo-rakam span { font-family: var(--mono); font-size: 7.4pt; letter-spacing: .12em; text-transform: uppercase; margin-top: 1.5mm; }
+.arka-k3 .karo-rakam em { font-style: normal; font-size: 8pt; color: #E5E9ED; margin-top: 2.5mm; line-height: 1.3; }
+.arka-k3 .iletisim { top: 180mm; }
+.arka-k3 .slogan { font-size: 16pt; }
+.arka-k3 .a-cati { top: 251mm; --egim: 10mm; --kalin: 3.4mm; }
+.arka-k3 .a-cati .cati-d { padding-top: calc(var(--egim) + var(--kalin) + 6mm); display: flex; flex-direction: column; gap: 3mm; }
+.arka-k3 .a-cati .web { font-family: var(--baslik); font-size: 14pt; font-weight: 700; color: #fff; }
+
+/* tanıtım (yatay) */
+.t-kapak3 .k-ust { height: 34mm; }
+.t-kapak3 .k-ust .logo { height: 19mm; }
+.t-kapak3 .foto { top: 34mm; height: 150mm; }
+.t-kapak3 .foto img { object-position: 50% 55%; }
+.t-kapak3 .foto-alt { top: 136mm; }
+.t-kapak3 .k-cati { top: 139mm; --egim: 14mm; }
+.t-kapak3 .k-cati .cati-d { padding-top: calc(var(--egim) + var(--kalin) + 5mm); }
+.t-kapak3 h1 { font-size: 30pt; }
+.t-kapak3 .slogan { font-size: 10.5pt; margin-top: 2mm; }
+.t-kapak3 .sistem-satiri { margin-top: 4mm; padding-top: 3mm; }
+.t-arka3 .logo { top: 16mm; height: 34mm; }
+.t-arka3 .mozaik { left: 104mm; right: var(--kenar); top: 14mm; height: 96mm; }
+.t-arka3 .iletisim { top: 112mm; }
+.t-arka3 .a-cati { top: 172mm; }
+.t-arka3 .a-cati .cati-d { flex-direction: row; align-items: center; justify-content: space-between; }

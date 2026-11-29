@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katalog Seçim Masası</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="uygulama" id="uygulama">
+
+  <header class="ust">
+    <div class="marka">
+      <span class="marka-ad">Katalog Seçim Masası</span>
+      <span class="marka-alt" id="paketBilgi"></span>
+    </div>
+    <div class="ust-durum" aria-live="polite">
+      <div class="ilerleme" title="İncelenen proje sayısı">
+        <span class="ilerleme-sayi"><b id="incelenenSayi">0</b> / <span id="projeSayi">0</span> proje incelendi</span>
+        <span class="ilerleme-cubuk"><span id="ilerlemeDolu"></span></span>
+      </div>
+      <span class="ust-ayrac"></span>
+      <span class="ust-secili"><b id="toplamSecili">0</b> resim seçili</span>
+    </div>
+    <div class="ust-eylem">
+      <span class="kayit" id="kayitDurumu">Henüz değişiklik yok</span>
+      <button class="dugme" id="iceAktarDugme" type="button">İçe Aktar</button>
+      <button class="dugme dugme-ana" id="disaAktarDugme" type="button">Dışa Aktar</button>
+      <button class="dugme dugme-simge" id="yardimDugme" type="button" aria-label="Kısayollar ve yardım">?</button>
+      <input type="file" id="iceAktarDosya" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <aside class="kenar" aria-label="Projeler">
+    <div class="kenar-ust">
+      <label class="arama">
+        <span class="gorunmez">Proje ara</span>
+        <input type="search" id="aramaKutusu" placeholder="Kod veya ad ara — ör. PX22, Proje A" autocomplete="off">
+      </label>
+      <div class="bolumlu" role="radiogroup" aria-label="Proje süzgeci" id="projeSuzgec">
+        <button type="button" data-deger="hepsi" aria-pressed="true">Tümü</button>
+        <button type="button" data-deger="bekleyen" aria-pressed="false">Bekleyen</button>
+        <button type="button" data-deger="biten" aria-pressed="false">Biten</button>
+      </div>
+    </div>
+    <nav class="proje-listesi" id="projeListesi"></nav>
+  </aside>
+
+  <main class="masa" id="masa">
+    <section class="proje-bas" id="projeBas"></section>
+    <div class="arac-cubugu" id="aracCubugu">
+      <div class="bolumlu" role="radiogroup" aria-label="Gruplama" id="gruplama">
+        <button type="button" data-deger="klasor" aria-pressed="true">Klasöre göre</button>
+        <button type="button" data-deger="tarih" aria-pressed="false">Tarihe göre</button>
+      </div>
+      <div class="bolumlu" role="radiogroup" aria-label="Gösterilen resimler" id="gorunum">
+        <button type="button" data-deger="hepsi" aria-pressed="true">Tümü</button>
+        <button type="button" data-deger="secili" aria-pressed="false">Seçilenler</button>
+        <button type="button" data-deger="secilmemis" aria-pressed="false">Seçilmeyenler</button>
+      </div>
+      <label class="boyut">
+        <span>Boyut</span>
+        <input type="range" id="boyutAyar" min="120" max="320" step="20" value="190">
+      </label>
+    </div>
+    <div class="izgara" id="izgara"></div>
+  </main>
+</div>
+
+<!-- Büyük görünüm -->
+<div class="buyuk" id="buyuk" hidden role="dialog" aria-modal="true" aria-label="Büyük görünüm">
+  <div class="buyuk-ust">
+    <span class="buyuk-sayac" id="buyukSayac"></span>
+    <span class="buyuk-proje" id="buyukProje"></span>
+    <button class="buyuk-kapat" id="buyukKapat" type="button" aria-label="Kapat (Esc)">Kapat <kbd>Esc</kbd></button>
+  </div>
+  <div class="buyuk-sahne">
+    <button class="buyuk-ok" id="buyukOnceki" type="button" aria-label="Önceki (←)">‹</button>
+    <figure class="buyuk-resim"><img id="buyukImg" alt=""></figure>
+    <button class="buyuk-ok" id="buyukSonraki" type="button" aria-label="Sonraki (→)">›</button>
+  </div>
+  <div class="buyuk-alt">
+    <dl class="buyuk-bilgi" id="buyukBilgi"></dl>
+    <div class="buyuk-eylem">
+      <button class="dugme-koyu" id="buyukSec" type="button"></button>
+      <button class="dugme-koyu" id="buyukKapak" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<!-- İlk açılış / yardım -->
+<div class="perde" id="karsilama" hidden>
+  <div class="pencere" role="dialog" aria-modal="true" aria-labelledby="karsilamaBaslik">
+    <h1 id="karsilamaBaslik">Kataloğa girecek fotoğrafları seçin</h1>
+    <p class="pencere-giris">Her projenin fotoğrafları tarih ve klasör sırasıyla dizildi. Beğendiklerinizi seçin, her proje için bir kapak belirleyin.</p>
+    <ol class="adimlar">
+      <li><b>Seçmek:</b> fotoğrafın sol üst köşesindeki daireye tıklayın ya da büyütüp <kbd>Boşluk</kbd>'a basın.</li>
+      <li><b>Kapak:</b> sağ üstteki yıldız ya da büyük görünümde <kbd>K</kbd>. Her projede bir kapak olur.</li>
+      <li><b>Proje bitince</b> üstteki <em>İncelendi</em>'ye basın. Katalogda olmayacak projeye <em>Katalogda yok</em> deyin.</li>
+      <li><b>Bitirince</b> sağ üstteki <em>Dışa Aktar</em> bir dosya indirir; o dosyayı geri gönderin.</li>
+    </ol>
+    <p class="not-kutusu">Seçimler bu bilgisayarda, bu tarayıcıda otomatik saklanır. Tarayıcı verisi silinirse kaybolur — ara ara <em>Dışa Aktar</em>'a basıp dosyayı saklayın. Kaldığınız yerden devam etmek için <em>İçe Aktar</em>.</p>
+    <label class="alan" for="secenAdi">Adınız <span class="alan-ipucu">(dosyaya yazılır)</span></label>
+    <input class="giris" id="secenAdi" type="text" autocomplete="name" placeholder="Ad Soyad">
+    <h2 class="kisayol-baslik">Kısayollar</h2>
+    <dl class="kisayollar">
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Önceki / sonraki fotoğraf</dd>
+      <dt><kbd>Boşluk</kbd></dt><dd>Seç / bırak</dd>
+      <dt><kbd>K</kbd></dt><dd>Kapak yap</dd>
+      <dt><kbd>Enter</kbd></dt><dd>Seçili karedeki fotoğrafı büyüt</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Büyük görünümü kapat</dd>
+      <dt><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Önceki / sonraki proje</dd>
+    </dl>
+    <div class="pencere-eylem">
+      <button class="dugme dugme-ana" id="karsilamaTamam" type="button">Başla</button>
+    </div>
+  </div>
+</div>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite" hidden></div>
+
+<script src="veri.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

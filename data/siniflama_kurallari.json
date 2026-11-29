@@ -1,0 +1,15 @@
+{
+ "_not": "UYDURMA ÖRNEK sınıflama kuralları. Desenler büyük harfe ve ASCII'ye çevrilmiş klasör adlarında aranır.",
+ "sira": ["belge", "sorun", "lojistik"],
+ "kategoriler": {
+  "belge": ["HAKEDIS", "SOZLESME", "TUTANAK", "FATURA", "IRSALIYE"],
+  "sorun": ["HASAR", "KUSUR", "SIKAYET"],
+  "lojistik": ["SEVKIYAT", "NAKLIYE", "DEPO"]
+ },
+ "icerik_belge": {"beyaz_oran_min": 0.6, "renk_max": 12},
+ "dusuk_cozunurluk_px": 1200,
+ "bulanik_oran_max": 1.35,
+ "benzer_esik": 6,
+ "benzer_zamanli_esik": 10,
+ "benzer_zaman_dk": 15
+}

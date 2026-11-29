@@ -1,0 +1,140 @@
+/* Sayfa tiplerine özgü stiller — katalog.css'teki kimlik değişkenlerini kullanır. */
+
+/* ---------------------------------------------------------------- ortak ekler */
+.bas { margin-top: 7mm; }
+.bas h2 { margin-top: 1.5mm; }
+.dipnot { font-size: 7pt; color: var(--gri); line-height: 1.45; margin-top: 2.5mm; }
+.iki-kolon { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.blok-baslik { font-family: var(--mono); font-size: 6.6pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+               padding-bottom: 1.4mm; border-bottom: .5mm solid var(--murekkep); margin-bottom: 1.6mm; }
+ul, ol { padding-left: 4.2mm; font-size: 8.2pt; color: var(--murekkep-2); }
+li { margin: .9mm 0; }
+li::marker { color: var(--kirmizi-k); font-family: var(--mono); font-size: 7pt; }
+figure.dikey { height: 100%; min-height: 60mm; }
+figure.genis { height: 92mm; margin: 6mm 0; }
+a { color: inherit; text-decoration: none; }
+
+/* sistem varyantları */
+.pafta.buyuk { height: 118mm; }
+.pafta.yuksek { height: 74mm; }
+.pafta.alcak { height: 44mm; }
+.sistem .fotolar.dortlu { grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 1fr 1fr; height: 70mm; }
+.sistem .fotolar.dortlu figure:first-child { grid-row: span 2; }
+.sistem .fotolar.dortlu figure:nth-child(2) { grid-column: span 2; }
+.adimlar ol { margin-top: 1mm; }
+.urunler { margin-top: 5mm; }
+.urunler .etiketler { margin-top: 1.6mm; }
+
+/* içindekiler */
+.icindekiler .ic-kolonlar { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 9mm; }
+.ic-grup { margin-bottom: 6mm; }
+.ic-baslik { font-family: var(--mono); font-size: 6.8pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+             border-bottom: .5mm solid var(--murekkep); padding-bottom: 1.3mm; margin-bottom: 1mm; }
+.ic-baslik b { color: var(--kirmizi-k); margin-right: 2mm; }
+.ic-satir { display: flex; align-items: baseline; gap: 2mm; padding: 1.25mm 0; border-bottom: .2mm solid var(--cizgi); font-size: 8.6pt; }
+.ic-satir .ad small { font-family: var(--mono); font-size: 6pt; color: var(--gri); margin-left: 2mm; letter-spacing: .06em; text-transform: uppercase; }
+.ic-satir .nokta { flex: 1; border-bottom: .25mm dotted var(--gri); transform: translateY(-1mm); }
+.ic-satir .no { font-family: var(--mono); font-size: 8pt; font-weight: 600; }
+
+/* hakkımızda */
+.hakkimizda .iki-kolon { margin-top: 6mm; grid-template-columns: 1.15fr 1fr; height: 142mm; }
+.hakkimizda .iki-kolon p { font-size: 8.8pt; color: var(--murekkep-2); }
+.hakkimizda .iki-kolon p.giris { font-size: 10.2pt; color: var(--murekkep); margin-bottom: 3mm; }
+.ilkeler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.ilkeler div { border-top: .5mm solid var(--murekkep); padding-top: 2mm; }
+.ilkeler b { display: block; font-stretch: 72%; font-weight: 800; font-size: 14pt; text-transform: uppercase; line-height: 1; }
+.ilkeler span { display: block; font-size: 8pt; color: var(--murekkep-2); margin-top: 1.5mm; }
+.yapi-tipleri { margin-top: 7mm; }
+.yapi-tipleri .etiketler { margin-top: 1.8mm; }
+
+/* rakamlar */
+.buyuk-rakamlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 6mm; }
+.buyuk-rakamlar > div { border-top: .5mm solid var(--murekkep); padding-top: 2mm; }
+.buyuk-rakamlar .sayi { font-stretch: 72%; font-weight: 800; font-size: 36pt; line-height: 1; }
+.buyuk-rakamlar .sayi em { font-style: normal; color: var(--kirmizi); margin-left: .5mm; }
+.vm { margin-bottom: 5mm; }
+.vm p { font-size: 11pt; line-height: 1.4; margin-top: 1.5mm; font-weight: 500; }
+.cubuk { display: grid; grid-template-columns: 24mm 1fr 8mm; align-items: center; gap: 2mm; font-size: 7.6pt; padding: .9mm 0; border-bottom: .2mm solid var(--cizgi); }
+.cubuk .c { height: 2.2mm; background: var(--kagit-2); }
+.cubuk .c i { display: block; height: 100%; background: var(--murekkep); }
+.cubuk:first-of-type .c i { background: var(--kirmizi); }
+.cubuk .v { font-family: var(--mono); font-size: 7pt; text-align: right; }
+
+/* hizmetler */
+.hizmet-cizim { height: 112mm; margin-top: 7mm; }
+.h-gruplar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin-top: 7mm; }
+.h-baslik { font-family: var(--mono); font-size: 6.6pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+            border-bottom: .5mm solid var(--murekkep); padding-bottom: 1.4mm; margin-bottom: 1mm; min-height: 9mm; display: flex; align-items: flex-end; }
+.h-baslik b { color: var(--kirmizi-k); margin-right: 1.6mm; }
+.h-grup a { display: flex; justify-content: space-between; gap: 2mm; font-size: 9pt; padding: 2mm 0; border-bottom: .2mm solid var(--cizgi); font-weight: 500; }
+.h-grup a .no { font-family: var(--mono); font-size: 7pt; color: var(--gri); }
+
+/* mühendislik */
+.muhendislik .ust-blok { grid-template-columns: 1fr 62mm; }
+.muhendislik .ust-blok figure { height: 64mm; }
+.muhendislik .pafta.yuksek { height: 100mm; }
+.bloklar { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 7mm; }
+.bloklar ul { font-size: 8.8pt; }
+
+/* proje çift */
+.yarim { height: 124mm; margin-top: 5mm; display: flex; flex-direction: column; }
+.yarim + .yarim { border-top: .25mm solid var(--murekkep); padding-top: 5mm; }
+.yarim-foto { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5mm; height: 86mm; }
+.yarim-metin { display: grid; grid-template-columns: 1fr auto; gap: 1mm 6mm; margin-top: 3.5mm; align-items: end; }
+.yarim-metin h3 { font-stretch: 72%; font-weight: 800; font-size: 19pt; text-transform: uppercase; line-height: .95; margin-top: 1mm; }
+.yarim-metin .meta { font-size: 8.4pt; font-weight: 500; margin-top: 1.2mm; color: var(--murekkep-2); }
+.yarim-metin .alan { font-stretch: 72%; font-weight: 800; font-size: 24pt; line-height: 1; }
+.yarim-metin .alan small { font-size: 11pt; margin-left: .8mm; }
+.yarim-metin .etiketler { grid-column: span 2; margin-top: 1.5mm; }
+
+/* referans listesi */
+.referans .bas { margin-top: 6mm; }
+.r-kolonlar { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; margin-top: 4mm; margin-bottom: 21mm; overflow: hidden; }
+.r-kolon { overflow: hidden; }
+.r-yil { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .5mm solid var(--murekkep); padding: 2.2mm 0 1mm; }
+.r-yil b { font-stretch: 72%; font-weight: 800; font-size: 12pt; }
+.r-yil span { font-family: var(--mono); font-size: 5.8pt; color: var(--gri); letter-spacing: .08em; text-transform: uppercase; }
+/* (2026-10-07, tanıtım proje listesiyle aynı dil) daha ferah satır, koyu yazı; alan: kalın, hizalı (tabular), "m²" ayrı ve soluk,
+   solunda sayılara yakın ince ayırıcı */
+.r-satir { display: grid; grid-template-columns: 1fr 17mm 16.5mm; gap: 1.5mm; align-items: center; font-size: 7pt; line-height: 1.3; padding: .65mm 0;
+           border-bottom: .15mm solid var(--cizgi); color: var(--murekkep); }
+.r-satir .il { font-size: 6.6pt; color: #27272A; }
+.r-satir .m2 { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; border-left: .2mm solid var(--cizgi);
+               font-variant-numeric: tabular-nums; white-space: nowrap; }
+.r-satir .m2 b { font-weight: 700; font-size: 7pt; }
+.r-satir .m2 small { display: inline-block; width: 3.4mm; margin-left: .8mm; font-size: 5.6pt; color: var(--gri); }
+
+/* belgeler */
+.belgeler-dizi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 6mm 0 3mm; }
+figure.belge { background: var(--beyaz); border: .25mm solid var(--murekkep); height: 96mm; padding: 2mm 2mm 12mm; }
+figure.belge img { object-fit: contain; }
+figure.belge figcaption { left: 0; right: 0; max-width: none; padding: 1.5mm 2mm; border-top: .25mm solid var(--murekkep); background: var(--kagit); }
+figure.belge figcaption b { display: block; color: var(--murekkep); font-size: 6.6pt; }
+.ortaklar { display: grid; grid-template-columns: repeat(3, 1fr); border-top: .25mm solid var(--murekkep); border-left: .25mm solid var(--murekkep); }
+.ortaklar div { border-right: .25mm solid var(--murekkep); border-bottom: .25mm solid var(--murekkep); height: 20mm; display: flex; align-items: center; justify-content: center;
+                font-stretch: 80%; font-weight: 700; font-size: 13pt; text-transform: uppercase; background: var(--beyaz); }
+.isverenler { margin-top: 1mm; }
+
+/* arka kapak */
+.arka-kapak { background: var(--murekkep); color: var(--kagit); }
+.arka-kapak .logo { position: absolute; left: var(--kenar); top: 26mm; width: 62mm; }
+.arka-kapak .kirmizi-blok { position: absolute; right: 0; top: 26mm; width: var(--kenar); height: 44mm; background: var(--kirmizi); }
+.arka-kapak .iletisim { position: absolute; left: var(--kenar); right: 80mm; top: 150mm; }
+.arka-kapak .slogan { font-stretch: 72%; font-weight: 800; font-size: 22pt; text-transform: uppercase; line-height: 1; margin-bottom: 8mm; }
+.arka-kapak dl { display: grid; grid-template-columns: 22mm 1fr; font-size: 9.4pt; }
+.arka-kapak dt, .arka-kapak dd { padding: 2mm 0; border-bottom: .2mm solid #3B3B38; }
+.arka-kapak dt { font-family: var(--mono); font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; color: #A9A69E; padding-top: 2.6mm; }
+.arka-kapak .sosyal a { margin-right: 4mm; }
+.arka-kapak .qr { position: absolute; right: var(--kenar); top: 196mm; width: 44mm; text-align: center; }
+.arka-kapak .qr svg { width: 44mm; height: 44mm; display: block; }
+.arka-kapak .qr span { font-family: var(--mono); font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; display: block; margin-top: 2mm; color: #A9A69E; }
+.arka-kapak .dip { position: absolute; left: var(--kenar); right: var(--kenar); bottom: 12mm; font-family: var(--mono); font-size: 5.8pt; letter-spacing: .04em; color: #8a877f; border-top: .2mm solid #3B3B38; padding-top: 2mm; }
+
+.sistem .alt-blok { align-items: start; }
+.arka-kapak .cizim-arka { position: absolute; left: var(--kenar); right: var(--kenar); top: 86mm; height: 56mm; opacity: .55; }
+.arka-kapak .cizim-arka svg { height: 100%; width: auto; max-width: 100%; margin: 0 auto; }
+.arka-kapak .cizim path, .arka-kapak .cizim circle, .arka-kapak .cizim rect { stroke: var(--kagit); }
+.arka-kapak .cizim .i, .arka-kapak .cizim .tr, .arka-kapak .cizim .eks, .arka-kapak .cizim .gz { stroke: #8a877f; }
+.arka-kapak .cizim text { fill: #A9A69E; }
+.arka-kapak .cizim .kr { stroke: var(--kirmizi); }
+.arka-kapak .cizim .nokta { fill: var(--kagit); }

@@ -1,0 +1,132 @@
+{
+ "_not": "UYDURMA ÖRNEK: veri_hazirla.py çıktısı biçiminde küçük örnek.",
+ "firma": {
+  "ad": "Örnek Yapı",
+  "slogan": "Örnek slogan cümlesi",
+  "adres": "Örnek Mahallesi, Örnek Caddesi No: 1, Şehir 1",
+  "telefon": "0000 000 00 00",
+  "telefon_href": "tel:+900000000000",
+  "eposta": "ornek@example.com",
+  "sosyal": [
+   {
+    "ad": "LinkedIn",
+    "url": "https://www.linkedin.com/company/ornekyapi/"
+   },
+   {
+    "ad": "Instagram",
+    "url": "https://www.instagram.com/ornekyapi/"
+   }
+  ],
+  "cozum_ortaklari": {
+   "liste": [
+    "Tedarikçi A",
+    "Tedarikçi B",
+    "Tedarikçi C"
+   ]
+  },
+  "musteri_adlari": {
+   "liste": [
+    "İşveren X",
+    "İşveren Y"
+   ]
+  }
+ },
+ "rakamlar": [
+  {
+   "deger": 120,
+   "ek": "+",
+   "etiket": "Tamamlanan proje"
+  },
+  {
+   "deger": 15,
+   "ek": "",
+   "etiket": "Yıllık deneyim"
+  },
+  {
+   "deger": 500000,
+   "ek": " m²",
+   "etiket": "Uygulama alanı"
+  }
+ ],
+ "sayimlar": {
+  "kayit": 3,
+  "il_sayisi": 3,
+  "isveren_sayisi": 3,
+  "yil_en_eski": 2021,
+  "yil_en_yeni": 2024,
+  "ile_gore": {
+   "Şehir 1": 1,
+   "Şehir 2": 1,
+   "Şehir 3": 1
+  },
+  "yila_gore": {
+   "2021": 1,
+   "2022": 1,
+   "2024": 1
+  }
+ },
+ "referanslar": [
+  {
+   "ad": "Tedarikçi A – Proje A",
+   "isveren": "Tedarikçi A",
+   "il": "Şehir 1",
+   "yil": 2022,
+   "kapsam": "Çatı ve cephe paneli",
+   "m2": "12.000",
+   "kaynak": "WEB",
+   "gizli": false
+  },
+  {
+   "ad": "Tedarikçi B – Proje B Depo Binası",
+   "isveren": "Tedarikçi B",
+   "il": "Şehir 2",
+   "yil": 2024,
+   "kapsam": "Membran çatı",
+   "m2": "8.500",
+   "kaynak": "WEB",
+   "gizli": false
+  },
+  {
+   "ad": "Tedarikçi C – Proje C",
+   "isveren": "Tedarikçi C",
+   "il": "Şehir 3",
+   "yil": 2021,
+   "kapsam": "Kenet çatı",
+   "m2": "5.000",
+   "kaynak": "WEB",
+   "gizli": false
+  }
+ ],
+ "eski_referanslar": [
+  {
+   "ad": "Proje Eski",
+   "isveren": "",
+   "il": "Şehir 2",
+   "yil": 2015,
+   "kapsam": "Çatı paneli",
+   "m2": "4.000",
+   "kaynak": "K15",
+   "gizli": false
+  }
+ ],
+ "t23_liste": [
+  {
+   "il": "Şehir 1",
+   "ad": "Tedarikçi A – Proje A Üretim Tesisi Projesi",
+   "kapsam": "Çatı + cephe paneli",
+   "m2": "12.000",
+   "sayfa": 5
+  },
+  {
+   "il": "Şehir 3",
+   "ad": "Tedarikçi C – Proje C",
+   "kapsam": "Kenet çatı",
+   "m2": "5.000",
+   "sayfa": 5
+  }
+ ],
+ "kaynak": {
+  "WEB": "ornek-veri/veri/firma.json",
+  "K15": "örnek"
+ }
+}
