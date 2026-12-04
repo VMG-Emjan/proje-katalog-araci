@@ -1,5 +1,7 @@
 # Proje Katalog Aracı
 
+> 🇹🇷 **Türkçe sürüm:** Bu projenin Türkçe belgeli hâli [Releases → Türkçe sürüm](https://github.com/VMG-Emjan/cad-proje-katalogu/releases/tag/turkce) altında. *(A Turkish-language edition is available under Releases.)*
+
 A two-part toolkit written to produce a corporate catalog and a company presentation file from a construction firm's project photo archive.
 
 ## 1. Catalog Selection Desk (`scripts/` + `arayuz/`)
