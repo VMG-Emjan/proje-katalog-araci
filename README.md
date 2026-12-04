@@ -1,47 +1,47 @@
 # Proje Katalog Aracı
 
-Bir yapı firmasının proje fotoğraf arşivinden kurumsal katalog ve tanıtım dosyası üretmek için yazılmış iki parçalı araç seti.
+A two-part toolkit written to produce a corporate catalog and a company presentation file from a construction firm's project photo archive.
 
-## 1. Katalog Seçim Masası (`scripts/` + `arayuz/`)
+## 1. Catalog Selection Desk (`scripts/` + `arayuz/`)
 
-Proje klasörlerindeki binlerce fotoğrafı tarar, kalite ölçer ve çevrimdışı çalışan bir seçim ekranı paketler.
+Scans thousands of photos in project folders, measures their quality and packages an offline selection screen.
 
-| Aşama | Betik | Ne yapar |
+| Stage | Script | What it does |
 |---|---|---|
-| 1 | `envanter.py` | Her resmi bir kez okur: SHA-256, ölçü, EXIF, dHash, keskinlik, belge sinyali → `data/envanter.json` |
-| 2 | `olcum.py` | Eşikleri gözle doğrulamak için temas sayfaları ve sayısal ölçümler |
-| 3 | `onizleme.py` | Izgara ve büyük görünüm için WebP önizlemeler (önbellekli) |
-| 4 | `paketle.py` | `arayuz/` + `veri.js` + önizlemeler → dağıtılabilir, `file://` ile açılan paket |
-| 6 | `secim_topla.py` | Seçim dosyasından seçilen orijinalleri adlandırarak toplar ve SHA-256 ile doğrular |
-| - | `kaynak_anlik.py` | Kaynak klasöre dokunulmadığını kanıtlayan anlık görüntü / karşılaştırma |
-| - | `arayuz_testi.py` | Paketin gerçek tarayıcıda (headless Edge, Playwright) uçtan uca testi |
+| 1 | `envanter.py` | Reads each image once: SHA-256, dimensions, EXIF, dHash, sharpness, document signal → `data/envanter.json` |
+| 2 | `olcum.py` | Contact sheets and numeric measurements for visually verifying thresholds |
+| 3 | `onizleme.py` | WebP previews for the grid and large view (cached) |
+| 4 | `paketle.py` | `arayuz/` + `veri.js` + previews → a distributable package that opens via `file://` |
+| 6 | `secim_topla.py` | Collects the selected originals from the selection file, renaming them, and verifies them with SHA-256 |
+| - | `kaynak_anlik.py` | Snapshot / comparison proving that the source folder was not touched |
+| - | `arayuz_testi.py` | End-to-end test of the package in a real browser (headless Edge, Playwright) |
 
-## 2. Katalog / tanıtım üreticisi (`katalog/`)
+## 2. Catalog / presentation generator (`katalog/`)
 
-Python ile HTML sayfaları üretir, headless Chromium ile PDF'e çevirir ve PDF'i otomatik denetler.
+Generates HTML pages with Python, converts them to PDF with headless Chromium and checks the PDF automatically.
 
-- `scripts/uret.py` → dikey A4 kurumsal katalog (`cikti/katalog.html`)
-- `scripts/tanitim_uret.py` → yatay A4 tanıtım dosyası (`cikti/tanitim.html`)
-- `scripts/pdf_al.py` → HTML → PDF (Playwright), yer imleri, görsel sıkıştırma, PNG önizleme
-- `scripts/kontrol.py` → PDF'teki her m² değerinin kaynakta olup olmadığı, eksik görseller, bağlantılar
-- `scripts/cizimler.py`, `cizimler_ek.py` → şematik (ölçeksiz) çatı / cephe kesitleri, SVG olarak kod ile çizilir
-- `scripts/alt_bilgi.py` → sayfa altı çizgisinin ortada logo işaretine dönüşen SVG'si
-- `sablon/` → katalog, sayfa ve tema CSS'leri
+- `scripts/uret.py` → portrait A4 corporate catalog (`cikti/katalog.html`)
+- `scripts/tanitim_uret.py` → landscape A4 presentation file (`cikti/tanitim.html`)
+- `scripts/pdf_al.py` → HTML → PDF (Playwright), bookmarks, image compression, PNG preview
+- `scripts/kontrol.py` → checks whether every m² value in the PDF exists in the source, missing images, links
+- `scripts/cizimler.py`, `cizimler_ek.py` → schematic (not to scale) roof / facade sections, drawn in code as SVG
+- `scripts/alt_bilgi.py` → SVG of the footer line that turns into a logo mark in the middle
+- `sablon/` → catalog, page and theme CSS
 
-## Veri hakkında
+## About the data
 
-Bu depo **yalnız kodu** içerir. Gerçek firma verisi, proje listeleri, fotoğraflar, logolar, yedekler ve iç notlar çıkarılmıştır.
+This repository contains **code only**. Real company data, project lists, photos, logos, backups and internal notes have been removed.
 
-- `katalog/scripts/icerik.py`, `tanitim_icerik.py`, `proje_birlik.py`, `referans_duzelt.py` ve `final_siralama.py` içindeki
-  firma, proje, işveren, yer ve rakamların tamamı **uydurma örnek veridir** ("Örnek Yapı", "Tedarikçi A", "Proje A", "Şehir 1").
-- Logo dosyaları depoda yoktur; `katalog/gorseller/logo/` altına kendi logonuzu koyun.
-- Kodun örnek verilerle açılabilmesi için küçük, **uydurma** veri dosyaları eklenmiştir:
+- All companies, projects, employers, locations and figures in `katalog/scripts/icerik.py`, `tanitim_icerik.py`, `proje_birlik.py`, `referans_duzelt.py` and `final_siralama.py`
+  are **fictitious sample data** ("Örnek Yapı", "Tedarikçi A", "Proje A", "Şehir 1").
+- Logo files are not in the repository; put your own logo under `katalog/gorseller/logo/`.
+- Small, **fictitious** data files have been added so that the code can be run with sample data:
   `ornek-veri/veri/firma.json`, `katalog/veri/katalog.json`,
   `data/siniflama_kurallari.json`, `data/istisnalar.json`, `data/proje_kodlari.json`.
-  `cd katalog && python scripts/uret.py` ve `python scripts/tanitim_uret.py` bu örneklerle HTML üretir (fotoğraflar yer tutucusuz, boş görünür).
-- Gerçek fotoğraf klasörleri depoda yoktur; yollar ortam değişkenleriyle verilir (bkz. `.env.example`).
+  `cd katalog && python scripts/uret.py` and `python scripts/tanitim_uret.py` generate HTML with these samples (photos appear empty, without placeholders).
+- Real photo folders are not in the repository; paths are provided via environment variables (see `.env.example`).
 
-## Gereksinimler
+## Requirements
 
 Python 3.11+, `pillow`, `pillow-heif`, `pymupdf`, `playwright`, `segno`, `openpyxl`.
 
